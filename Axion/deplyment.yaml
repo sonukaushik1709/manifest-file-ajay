@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: axion-deployment
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: axion
+  template:
+    metadata:
+      labels:
+        app: axion
+    spec:
+      containers:
+      - name: axion
+        image: nginx:latest
+        ports:
+        - containerPort: 80

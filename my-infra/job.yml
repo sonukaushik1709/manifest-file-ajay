@@ -1,0 +1,41 @@
+apiVersion: batch/v1
+kind: Job
+
+metadata:
+  name: nginx-job
+  namespace: dev-folder
+
+spec:
+  template:
+    spec:
+      restartPolicy: Never
+
+      containers:
+        - name: nginx
+          image: nginx:latest
+          command:
+            - /bin/sh
+            - -c
+            - echo "Hello from Nginx"
+
+
+
+
+
+
+
+
+
+
+
+
+# DaemonSet
+# Job
+# CronJob
+# PersistentVolume — PV
+# PersistentVolumeClaim — PVC
+# ServiceAccount
+# Role / ClusterRole
+# RoleBinding / ClusterRoleBinding
+
+# fronted pod + backend pod + database in teno ko jodana hai

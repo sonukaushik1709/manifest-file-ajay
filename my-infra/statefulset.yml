@@ -1,0 +1,28 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: dev-statefulset
+  namespace: dev-folder
+  labels:
+    app: nginx
+
+spec:
+  replicas: 5
+  serviceName: dev-service
+
+  selector:
+    matchLabels:
+      app: nginx
+
+  template:
+    metadata:
+      labels:
+        app: nginx
+
+    spec:
+      containers:
+        - name: dev-nginx
+          image: nginx:latest
+          ports:
+            - containerPort: 80
+              protocol: TCP

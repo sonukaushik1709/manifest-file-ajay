@@ -1,0 +1,29 @@
+apiVersion: batch/v1
+kind: CronJob
+
+metadata:
+  name: my-cronjob
+  namespace: dev-folder
+  labels:
+    app: nginx
+
+spec:
+  schedule: "0 0 * * *" # हर दिन रात 12 बजे
+
+  jobTemplate:
+    spec:
+      template:
+        metadata:
+          labels:
+            app: nginx
+
+        spec:
+          containers:
+            - name: my-container
+              image: busybox:latest
+              command:
+                - /bin/sh
+                - -c
+                - echo "Hello, World!"
+
+          restartPolicy: OnFailure
